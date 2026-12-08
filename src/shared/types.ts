@@ -52,6 +52,7 @@ export type PlayerProgress = {
   puzzleId: string;
   foundClueIds: string[];
   revealedHints: Record<string, number[]>; // clueId -> array of revealed letter indices
+  revealedHintLetters?: Record<string, Record<number, string>>; // clueId -> { index: letter }
   hintsUsed: number;
   lastHintAt: number; // timestamp ms
   activeTimeMs: number;

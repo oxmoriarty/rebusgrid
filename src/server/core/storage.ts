@@ -40,6 +40,7 @@ const KEYS = {
   contentBankIds: 'rg:bank:ids',
   settings: 'rg:settings',
   adminPassHash: 'rg:admin:passhash',
+  adminSessionSecret: 'rg:admin:session_secret',
   adminLockout: (userId: string) => `rg:admin:lock:${userId}`,
   publishLock: (dayKey: string) => `rg:publock:${dayKey}`,
 };
@@ -124,6 +125,14 @@ export async function checkAdminPasswordWithRateLimit(
 
 export async function changeAdminPassword(newPassword: string): Promise<void> {
   await redis.set(KEYS.adminPassHash, hashPassword(newPassword));
+}
+
+export async function getOrCreateAdminSessionSecret(): Promise<string> {
+  const existing = await redis.get(KEYS.adminSessionSecret);
+  if (existing) return existing;
+  const secret = crypto.randomBytes(32).toString('hex');
+  await redis.set(KEYS.adminSessionSecret, secret);
+  return secret;
 }
 
 export function toPublicPuzzle(puzzle: Puzzle): PublicPuzzle {

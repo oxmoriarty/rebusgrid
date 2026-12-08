@@ -28,7 +28,13 @@ type Props = {
 };
 
 export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem('rg_admin_token');
+    } catch {
+      return null;
+    }
+  });
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [tab, setTab] = useState<
@@ -107,8 +113,22 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
       setLoginError(data.error ?? 'Login failed.');
       return;
     }
+    try {
+      localStorage.setItem('rg_admin_token', data.token);
+    } catch {
+      // Ignore storage errors
+    }
     setToken(data.token);
     setPassword('');
+  };
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem('rg_admin_token');
+    } catch {
+      // Ignore storage errors
+    }
+    setToken(null);
   };
 
   const resetEditor = (diff: Difficulty = 'Easy') => {
@@ -310,7 +330,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
           <ArrowLeft className="w-4 h-4" />
           Exit Admin
         </button>
-        <div className="flex gap-1.5">
+        <div className="flex items-center gap-1.5">
           {(['overview', 'puzzles', 'submissions', 'settings'] as const).map(
             (t) => (
               <button
@@ -326,6 +346,12 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
               </button>
             )
           )}
+          <button
+            onClick={handleLogout}
+            className="px-2.5 py-1 rounded-xl text-xs font-black bg-[#ff6b6b] text-white cursor-pointer border-2 border-[#0b2520]"
+          >
+            Log Out
+          </button>
         </div>
       </header>
 

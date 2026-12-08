@@ -24,6 +24,7 @@ import {
   getAdminOverview,
   getLeaderboard,
   getNextUnplayedPuzzleId,
+  getOrCreateAdminSessionSecret,
   getOrCreateProfile,
   getProgress,
   getPublishedIds,
@@ -76,31 +77,34 @@ async function getCurrentUserContext() {
   return { userId, username, subredditName, isModerator, snoovatarUrl };
 }
 
-const SESSION_SECRET = crypto.randomBytes(32).toString('hex');
-
-function createAdminToken(userId: string): string {
-  const exp = Date.now() + 2 * 60 * 60 * 1000;
+async function createAdminToken(userId: string): Promise<string> {
+  const secret = await getOrCreateAdminSessionSecret();
+  const exp = Date.now() + 30 * 24 * 60 * 60 * 1000; // 30 days (until explicit logout)
   const payload = `${userId}:${exp}`;
   const sig = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac('sha256', secret)
     .update(payload)
     .digest('hex');
   return `${payload}:${sig}`;
 }
 
-function verifyAdminToken(token: string | undefined, userId: string): boolean {
+async function verifyAdminToken(token: string | undefined, userId: string): Promise<boolean> {
   if (!token) return false;
   const parts = token.split(':');
   if (parts.length !== 3) return false;
   const [uid, expStr, sig] = parts;
-  if (uid !== userId) return false;
+  if (uid !== userId || !sig) return false;
   const exp = Number(expStr);
   if (!Number.isFinite(exp) || Date.now() > exp) return false;
+  const secret = await getOrCreateAdminSessionSecret();
   const expected = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac('sha256', secret)
     .update(`${uid}:${expStr}`)
     .digest('hex');
-  return crypto.timingSafeEqual(Buffer.from(sig!), Buffer.from(expected));
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length) return false;
+  return crypto.timingSafeEqual(sigBuf, expBuf);
 }
 
 async function requireAdmin(c: { req: { header: (name: string) => string | undefined } }) {
@@ -109,7 +113,7 @@ async function requireAdmin(c: { req: { header: (name: string) => string | undef
     return { ok: false as const, status: 403 as const, error: 'Moderator access required.' };
   }
   const token = c.req.header('x-admin-token');
-  if (!verifyAdminToken(token, user.userId)) {
+  if (!(await verifyAdminToken(token, user.userId))) {
     return { ok: false as const, status: 401 as const, error: 'Admin password session expired or invalid.' };
   }
   return { ok: true as const, user };
@@ -140,6 +144,22 @@ api.get('/init', async (c) => {
     const progress = activePuzzle
       ? await getProgress(effectiveUserId, activePuzzle.id)
       : null;
+
+    if (activePuzzle && progress) {
+      const lettersMap: Record<string, Record<number, string>> = {
+        ...(progress.revealedHintLetters ?? {}),
+      };
+      for (const [cid, indices] of Object.entries(progress.revealedHints)) {
+        const clue = activePuzzle.clues.find((cl) => cl.id === cid);
+        if (!clue) continue;
+        const upper = clue.answer.toUpperCase();
+        if (!lettersMap[cid]) lettersMap[cid] = {};
+        for (const idx of indices) {
+          if (upper[idx]) lettersMap[cid]![idx] = upper[idx]!;
+        }
+      }
+      progress.revealedHintLetters = lettersMap;
+    }
 
     return c.json({
       profile,
@@ -299,6 +319,13 @@ api.post('/game/hint', async (c) => {
     progress.revealedHints[chosenClue.clueId] = [];
   }
   progress.revealedHints[chosenClue.clueId]!.push(chosenIndex);
+  if (!progress.revealedHintLetters) {
+    progress.revealedHintLetters = {};
+  }
+  if (!progress.revealedHintLetters[chosenClue.clueId]) {
+    progress.revealedHintLetters[chosenClue.clueId] = {};
+  }
+  progress.revealedHintLetters[chosenClue.clueId]![chosenIndex] = letter;
   progress.hintsUsed += 1;
   progress.lastHintAt = now;
   progress.activeTimeMs = Math.max(progress.activeTimeMs, body.activeTimeMs);
@@ -456,7 +483,7 @@ api.post('/admin/login', async (c) => {
     );
   }
 
-  const token = createAdminToken(user.userId);
+  const token = await createAdminToken(user.userId);
   return c.json({ token });
 });
 

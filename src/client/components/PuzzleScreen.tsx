@@ -386,7 +386,9 @@ export const PuzzleScreen: React.FC<Props> = ({
                                 : 'bg-[#0b2520]/60 text-transparent border-emerald-300/60'
                             }`}
                           >
-                            {revealed.has(idx) ? '★' : '_'}
+                            {revealed.has(idx)
+                              ? (progress.revealedHintLetters?.[clue.id]?.[idx] ?? '?')
+                              : '_'}
                           </span>
                         )
                       )
