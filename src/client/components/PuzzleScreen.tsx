@@ -328,9 +328,9 @@ export const PuzzleScreen: React.FC<Props> = ({
       </header>
 
       {/* Main Responsive Content: Clues + Grid */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-2 sm:gap-3 items-center justify-center">
+      <div className="rg-game-workspace flex-1 min-h-0 flex flex-col lg:flex-row gap-2 sm:gap-3 items-center justify-center">
         {/* Clues Panel */}
-        <div className="w-full lg:w-80 xl:w-96 shrink-0 bg-[#0b2520]/55 rounded-2xl border-2 border-[#0b2520] p-2 sm:p-3 flex flex-col gap-1.5 max-h-[34dvh] lg:max-h-full overflow-hidden">
+        <div className="rg-game-clues w-full lg:w-80 xl:w-96 shrink-0 rg-surface rounded-2xl rg-card p-2 sm:p-3 flex flex-col gap-1.5 max-h-[34dvh] lg:max-h-full overflow-hidden">
           <div className="flex items-center justify-between text-xs font-bold text-emerald-200 px-1">
             <span>
               CLUES ({progress.foundClueIds.length}/{puzzle.clueSlots.length})
@@ -402,7 +402,7 @@ export const PuzzleScreen: React.FC<Props> = ({
 
         {/* Word Search Grid */}
         <div
-          className="flex-1 min-h-0 w-full flex items-center justify-center"
+          className="rg-game-grid flex-1 min-h-0 w-full flex items-center justify-center"
           onPointerMove={handlePointerMove}
         >
           <div

@@ -9,6 +9,7 @@ import {
   Home,
   Lightbulb,
   MessageSquarePlus,
+  MessagesSquare,
   Trophy,
 } from 'lucide-react';
 import type {
@@ -107,7 +108,7 @@ export const ResultsScreen: React.FC<Props> = ({
           Puzzle Completed!
         </div>
 
-        <div className="bg-[#0b2520]/70 rounded-3xl rg-card p-4 sm:p-5 w-full flex flex-col gap-3">
+        <div className="rg-surface rounded-[28px] rg-card p-4 sm:p-5 w-full flex flex-col gap-3">
           <div className="flex flex-col items-center">
             <span className="text-xs font-bold text-emerald-200 uppercase">
               Total XP Earned
@@ -162,6 +163,11 @@ export const ResultsScreen: React.FC<Props> = ({
           <p className="text-xs text-emerald-100/90">
             {settings.completionMessage}
           </p>
+        </div>
+
+        <div className="w-full rounded-2xl bg-[#ffe16a] text-[#083d33] px-4 py-3 flex items-center gap-3 text-left shadow-lg">
+          <MessagesSquare className="w-5 h-5 shrink-0" />
+          <p className="text-xs font-bold leading-snug">Share your solve, discuss the clues, or challenge a friend in the Reddit comments.</p>
         </div>
 
         {noMoreUnplayed && (

@@ -14,13 +14,7 @@ export const Splash = () => {
       </div>
 
       <div className="flex flex-col items-center text-center gap-3 max-w-sm">
-        <div className="flex items-center gap-1.5 text-3xl sm:text-4xl">
-          <span className="bg-[#ffd43b] text-[#0b2520] px-2.5 py-1 rounded-xl rg-card">🧩</span>
-          <span className="bg-[#51cf66] text-[#0b2520] px-2.5 py-1 rounded-xl rg-card">🔍</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight rg-title-shadow">
-          REBUS GRID
-        </h1>
+        <img src="/RebusGrid.svg" alt="Rebus Grid" className="rg-logo" />
         <p className="text-sm text-emerald-100/90 font-medium">
           Hey <span className="text-[#ffd43b] font-bold">{context.username ?? 'Solver'}</span>! Decode the emoji clues and find every word in the grid.
         </p>

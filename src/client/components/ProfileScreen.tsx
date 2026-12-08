@@ -4,7 +4,7 @@ import type { PlayerProfile, UserFlairId } from '../../shared/types';
 import { ACHIEVEMENTS, USER_FLAIRS } from '../../shared/gameLogic';
 
 type Props = {
-  targetUserId?: string;
+  targetUserId?: string | undefined;
   isOwnProfile: boolean;
   onBack: () => void;
   onProfileUpdated?: (profile: PlayerProfile) => void;

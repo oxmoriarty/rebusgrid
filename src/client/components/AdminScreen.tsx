@@ -330,13 +330,13 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
           <ArrowLeft className="w-4 h-4" />
           Exit Admin
         </button>
-        <div className="flex items-center gap-1.5">
+        <div className="grid grid-cols-5 gap-1 items-center">
           {(['overview', 'puzzles', 'submissions', 'settings'] as const).map(
             (t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`px-2.5 py-1 rounded-xl text-xs font-black capitalize cursor-pointer border-2 border-[#0b2520] ${
+                className={`min-w-0 px-1.5 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-xs font-black capitalize cursor-pointer border border-white/15 ${
                   tab === t
                     ? 'bg-[#ffd43b] text-[#0b2520]'
                     : 'bg-[#0b2520]/70 text-emerald-100'
@@ -348,7 +348,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
           )}
           <button
             onClick={handleLogout}
-            className="px-2.5 py-1 rounded-xl text-xs font-black bg-[#ff6b6b] text-white cursor-pointer border-2 border-[#0b2520]"
+            className="min-w-0 px-1.5 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-xs font-black bg-[#ff6b6b] text-white cursor-pointer border border-white/15"
           >
             Log Out
           </button>
@@ -395,7 +395,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-[#ffd43b]">
-                Puzzle Authoring
+                Puzzle Board
               </h3>
               <button
                 onClick={() => resetEditor('Easy')}

@@ -7,7 +7,6 @@ import {
   MessageSquarePlus,
   Play,
   Shield,
-  Sparkles,
   Trophy,
   User,
 } from 'lucide-react';
@@ -83,10 +82,7 @@ export const App = () => {
   if (loading) {
     return (
       <div className="rg-bg h-dvh w-screen flex flex-col items-center justify-center text-white gap-3">
-        <div className="text-4xl animate-bounce">🧩</div>
-        <div className="text-xl font-black tracking-wide rg-title-shadow">
-          REBUS GRID
-        </div>
+        <img src="/RebusGrid.svg" alt="Rebus Grid" className="rg-logo w-52" />
         <div className="text-xs text-emerald-200 font-bold">
           Loading today&apos;s puzzle...
         </div>
@@ -218,108 +214,27 @@ export const App = () => {
 
   // Main Menu
   return (
-    <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col items-center justify-between p-4 sm:p-6 text-white">
-      <div className="w-full max-w-md flex items-center justify-between">
-        <div className="flex items-center gap-1.5 bg-[#0b2520]/65 px-3 py-1 rounded-full border border-white/15 text-xs font-bold">
-          <Sparkles className="w-3.5 h-3.5 text-[#ffd43b]" />
-          <span>u/{profile.username}</span>
-        </div>
-        <div className="bg-[#0b2520]/65 px-3 py-1 rounded-full border border-white/15 text-xs font-black text-[#ffd43b]">
-          {profile.cumulativeXp} XP
+    <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col items-center justify-between p-3 sm:p-6 text-white">
+      <div className="w-full max-w-3xl flex justify-end">
+        <div className="rg-surface rg-card rounded-2xl px-2.5 py-2 flex items-center gap-2.5 max-w-[72vw]">
+          {profile.snoovatarUrl ? <img src={profile.snoovatarUrl} alt="" className="rg-avatar w-8 h-8 rounded-xl object-cover" /> : <div className="rg-avatar w-8 h-8 rounded-xl grid place-items-center text-xs font-black text-[#083d33]">{profile.username[0]?.toUpperCase()}</div>}
+          <div className="min-w-0 leading-tight"><div className="text-xs font-black truncate">u/{profile.username}</div><div className="text-[10px] text-[#ffe16a] font-black">{profile.cumulativeXp} XP</div></div>
         </div>
       </div>
-
-      <div className="flex flex-col items-center text-center gap-2 max-w-md">
-        <div className="flex items-center gap-2 text-3xl sm:text-4xl">
-          <span className="bg-[#ffd43b] text-[#0b2520] px-3 py-1.5 rounded-2xl rg-card">
-            🧩
-          </span>
-          <span className="bg-[#51cf66] text-[#0b2520] px-3 py-1.5 rounded-2xl rg-card">
-            🔍
-          </span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight rg-title-shadow mt-1">
-          REBUS GRID
-        </h1>
-        <p className="text-xs sm:text-sm text-emerald-100/90 max-w-xs">
-          {settings.introText}
-        </p>
+      <div className="flex flex-col items-center text-center gap-3 max-w-md">
+        <img src="/RebusGrid.svg" alt="Rebus Grid" className="rg-logo" />
+        <p className="text-xs sm:text-sm text-emerald-50/85 max-w-xs">{settings.introText}</p>
       </div>
-
-      <div className="w-full max-w-sm flex flex-col gap-2.5">
-        {puzzle ? (
-          <button
-            onClick={() => {
-              if (progress?.completed) {
-                setNewAchievements([]);
-                setScreen('results');
-              } else {
-                setScreen('puzzle');
-              }
-            }}
-            className="rg-btn bg-[#ffd43b] hover:bg-[#fcc419] text-[#0b2520] font-black py-3.5 rounded-2xl flex items-center justify-center gap-2 text-base sm:text-lg cursor-pointer"
-          >
-            <Play className="w-5 h-5 fill-current" />
-            <span>
-              {progress?.completed
-                ? "View Today's Results"
-                : "Play Today's Puzzle"}
-            </span>
-          </button>
-        ) : (
-          <div className="bg-[#0b2520]/70 rounded-2xl rg-card p-3 text-center text-xs font-bold text-emerald-100">
-            No daily puzzle is published yet today. Check back at 00:00 UTC!
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => setScreen('leaderboard')}
-            className="rg-btn bg-[#339af0] hover:bg-[#228be6] text-white font-black py-2.5 rounded-2xl flex items-center justify-center gap-1.5 text-sm cursor-pointer"
-          >
-            <Trophy className="w-4 h-4" />
-            Leaderboard
-          </button>
-          <button
-            onClick={() => {
-              setProfileTargetId(undefined);
-              setScreen('profile');
-            }}
-            className="rg-btn bg-[#51cf66] hover:bg-[#40c057] text-[#0b2520] font-black py-2.5 rounded-2xl flex items-center justify-center gap-1.5 text-sm cursor-pointer"
-          >
-            <User className="w-4 h-4" />
-            My Profile
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => setScreen('howtoplay')}
-            className="rg-btn bg-[#1b5e50] hover:bg-[#237463] text-white font-bold py-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs cursor-pointer"
-          >
-            <HelpCircle className="w-4 h-4" />
-            How to Play
-          </button>
-          {settings.submissionsEnabled && (
-            <button
-              onClick={() => setScreen('submit')}
-              className="rg-btn bg-[#1b5e50] hover:bg-[#237463] text-white font-bold py-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs cursor-pointer"
-            >
-              <MessageSquarePlus className="w-4 h-4" />
-              Submit a Clue
-            </button>
-          )}
-        </div>
-
-        {isModerator && (
-          <button
-            onClick={() => setScreen('admin')}
-            className="rg-btn bg-[#b197fc] hover:bg-[#9775fa] text-[#0b2520] font-black py-2 rounded-2xl flex items-center justify-center gap-1.5 text-xs cursor-pointer"
-          >
-            <Shield className="w-4 h-4" />
-            Moderator Admin
-          </button>
-        )}
+      <div className="w-full max-w-3xl flex flex-col items-center gap-2">
+        {!puzzle && <div className="rg-surface rounded-xl px-3 py-2 text-center text-xs font-bold text-emerald-50">No daily puzzle is published yet. Check back at 00:00 UTC.</div>}
+        <nav aria-label="Game navigation" className="rg-nav-shell w-full rounded-[20px] p-1.5 grid grid-cols-5 gap-1">
+          <button onClick={() => setScreen('howtoplay')} className="rg-nav-button cursor-pointer"><HelpCircle /><span>GUIDE</span></button>
+          <button onClick={() => setScreen('submit')} disabled={!settings.submissionsEnabled} className="rg-nav-button cursor-pointer disabled:opacity-35"><MessageSquarePlus /><span>SUBMIT CLUE</span></button>
+          <button disabled={!puzzle} onClick={() => { if (progress?.completed) { setNewAchievements([]); setScreen('results'); } else { setScreen('puzzle'); } }} className="rg-nav-button rg-nav-play cursor-pointer disabled:opacity-45"><Play className="fill-current" /><span>{progress?.completed ? 'RESULTS' : 'PLAY'}</span></button>
+          <button onClick={() => setScreen('leaderboard')} className="rg-nav-button cursor-pointer"><Trophy /><span>LEADERBOARD</span></button>
+          <button onClick={() => { setProfileTargetId(undefined); setScreen('profile'); }} className="rg-nav-button cursor-pointer"><User /><span>PROFILE</span></button>
+        </nav>
+        {isModerator && <button onClick={() => setScreen('admin')} className="text-[10px] font-black tracking-wider text-emerald-100/80 hover:text-[#ffe16a] cursor-pointer flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> ADMIN</button>}
       </div>
     </div>
   );
