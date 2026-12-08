@@ -223,7 +223,6 @@ export const App = () => {
       </div>
       <div className="flex flex-col items-center text-center gap-3 max-w-md">
         <img src="/RebusGrid.svg" alt="Rebus Grid" className="rg-logo" />
-        <p className="text-xs sm:text-sm text-emerald-50/85 max-w-xs">{settings.introText}</p>
       </div>
       <div className="w-full max-w-3xl flex flex-col items-center gap-2">
         {!puzzle && <div className="rg-surface rounded-xl px-3 py-2 text-center text-xs font-bold text-emerald-50">No daily puzzle is published yet. Check back at 00:00 UTC.</div>}

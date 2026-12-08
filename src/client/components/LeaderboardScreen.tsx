@@ -27,48 +27,45 @@ export const LeaderboardScreen: React.FC<Props> = ({
   }, [tab]);
 
   return (
-    <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col p-3 sm:p-5 text-white gap-3">
-      <header className="flex items-center justify-between max-w-lg w-full mx-auto shrink-0">
+    <div className="rg-page h-dvh w-screen overflow-hidden flex flex-col text-[#123f36]">
+      <header className="rg-page-header flex items-center justify-between px-3 py-3 sm:px-5 max-w-none w-full shrink-0">
         <button
           onClick={onBack}
-          className="rg-btn bg-[#1b5e50] hover:bg-[#237463] px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer"
+          className="bg-white/12 hover:bg-white/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
         </button>
 
-        <h2 className="text-lg sm:text-xl font-black flex items-center gap-1.5 rg-title-shadow">
-          <Trophy className="w-5 h-5 text-[#ffd43b]" />
+        <h2 className="text-lg sm:text-xl font-black flex items-center gap-1.5 tracking-wide">
+          <Trophy className="w-5 h-5 text-[#f9d755]" />
           LEADERBOARD
         </h2>
 
         <div className="w-16" />
       </header>
 
-      <div className="flex justify-center gap-2 max-w-lg w-full mx-auto shrink-0">
+      <div className="flex justify-center gap-2 max-w-lg w-full mx-auto shrink-0 pt-4 px-3">
         {(['daily', 'weekly'] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`rg-btn flex-1 py-2 rounded-2xl font-black text-sm capitalize cursor-pointer ${
-              tab === t
-                ? 'bg-[#ffd43b] text-[#0b2520]'
-                : 'bg-[#0b2520]/70 text-emerald-100'
-            }`}
+            data-active={tab === t}
+            className="rg-tab flex-1 py-2.5 rounded-xl font-black text-sm capitalize cursor-pointer"
           >
             {t} Top 20
           </button>
         ))}
       </div>
 
-      <div className="flex-1 min-h-0 max-w-lg w-full mx-auto bg-[#0b2520]/60 rounded-3xl rg-card p-3 flex flex-col gap-1.5 overflow-y-auto">
+      <div className="flex-1 min-h-0 max-w-lg w-full mx-auto p-3 sm:p-4 flex flex-col gap-2 overflow-y-auto">
         {loading ? (
-          <div className="flex-1 flex items-center justify-center text-sm text-emerald-200">
+          <div className="rg-page-card rounded-3xl flex-1 flex items-center justify-center text-sm text-[#4b7569]">
             Loading rankings...
           </div>
         ) : entries.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center p-4 gap-2">
-            <Trophy className="w-10 h-10 text-[#ffd43b]/60" />
+          <div className="rg-page-card rounded-3xl flex-1 flex flex-col items-center justify-center text-center p-4 gap-2">
+            <Trophy className="w-10 h-10 text-[#d8ab2b]" />
             <p className="text-sm font-bold text-emerald-100">
               No scores yet for this {tab} period.
             </p>
@@ -81,7 +78,7 @@ export const LeaderboardScreen: React.FC<Props> = ({
             <button
               key={entry.userId}
               onClick={() => onSelectPlayer(entry.userId)}
-              className="w-full flex items-center justify-between bg-[#12453b] hover:bg-[#1b5e50] border-2 border-[#0b2520] rounded-2xl px-3 py-2 text-left cursor-pointer transition-colors shrink-0"
+              className="rg-rank-row w-full flex items-center justify-between rounded-2xl px-3 py-2.5 text-left cursor-pointer shrink-0"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
@@ -92,7 +89,7 @@ export const LeaderboardScreen: React.FC<Props> = ({
                         ? 'bg-slate-200 text-[#0b2520]'
                         : entry.rank === 3
                           ? 'bg-amber-600 text-white'
-                          : 'bg-[#0b2520] text-emerald-200'
+                    : 'rg-rank-number'
                   }`}
                 >
                   {entry.rank}

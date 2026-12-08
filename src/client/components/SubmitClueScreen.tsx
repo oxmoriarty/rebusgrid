@@ -47,27 +47,27 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
   };
 
   return (
-    <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col p-3 sm:p-5 text-white gap-3">
-      <header className="flex items-center justify-between max-w-lg w-full mx-auto shrink-0">
+    <div className="rg-page h-dvh w-screen overflow-hidden flex flex-col">
+      <header className="rg-page-header flex items-center justify-between px-3 py-3 sm:px-5 w-full shrink-0">
         <button
           onClick={onBack}
-          className="rg-btn bg-[#1b5e50] hover:bg-[#237463] px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer"
+          className="bg-white/12 hover:bg-white/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
         </button>
-        <h2 className="text-lg sm:text-xl font-black rg-title-shadow">
+        <h2 className="text-lg sm:text-xl font-black tracking-wide">
           SUBMIT A CLUE
         </h2>
         <div className="w-16" />
       </header>
 
-      <div className="flex-1 min-h-0 max-w-lg w-full mx-auto flex flex-col justify-center">
+      <div className="flex-1 min-h-0 max-w-lg w-full mx-auto flex flex-col justify-center p-3 sm:p-4">
         {submitted ? (
-          <div className="bg-[#0b2520]/70 rounded-3xl rg-card p-6 text-center flex flex-col items-center gap-3">
+          <div className="rg-form-card rounded-3xl p-6 text-center flex flex-col items-center gap-3">
             <CheckCircle2 className="w-12 h-12 text-[#51cf66]" />
             <h3 className="text-xl font-black">Clue Submitted!</h3>
-            <p className="text-xs text-emerald-100">
+            <p className="text-xs text-[#53776b]">
               Moderators will review your clue for future Rebus Grid puzzles.
             </p>
             <button
@@ -80,10 +80,10 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="bg-[#0b2520]/70 rounded-3xl rg-card p-4 sm:p-5 flex flex-col gap-3"
+            className="rg-form-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3"
           >
             <div>
-              <label className="block text-xs font-bold text-emerald-200 mb-1">
+              <label className="block text-xs font-black text-[#316554] mb-1">
                 Emoji Clue
               </label>
               <input
@@ -91,12 +91,12 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
                 value={emojiInput}
                 onChange={(e) => setEmojiInput(e.target.value)}
                 placeholder="e.g. ☀️🌼"
-                className="w-full bg-[#12453b] border-2 border-[#0b2520] rounded-xl px-3 py-2 text-lg text-white focus:outline-none focus:border-[#ffd43b]"
+                className="rg-input w-full rounded-xl px-3 py-2 text-lg"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-emerald-200 mb-1">
+              <label className="block text-xs font-black text-[#316554] mb-1">
                 Answer
               </label>
               <input
@@ -104,12 +104,12 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value.toUpperCase())}
                 placeholder="e.g. SUNFLOWER"
-                className="w-full bg-[#12453b] border-2 border-[#0b2520] rounded-xl px-3 py-2 text-sm font-bold text-white uppercase focus:outline-none focus:border-[#ffd43b]"
+                className="rg-input w-full rounded-xl px-3 py-2 text-sm font-bold uppercase"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-emerald-200 mb-1">
+              <label className="block text-xs font-black text-[#316554] mb-1">
                 Suggested Theme
               </label>
               <input
@@ -117,16 +117,16 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
                 placeholder="e.g. Nature"
-                className="w-full bg-[#12453b] border-2 border-[#0b2520] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ffd43b]"
+                className="rg-input w-full rounded-xl px-3 py-2 text-sm"
               />
             </div>
 
             {/* Live Preview */}
-            <div className="bg-[#12453b] rounded-xl p-2.5 border border-white/10 flex items-center justify-between">
-              <span className="text-xs text-emerald-200 font-bold">Preview:</span>
+            <div className="bg-[#e7f2df] rounded-xl p-2.5 border border-[#bdd8b2] flex items-center justify-between">
+              <span className="text-xs text-[#396c58] font-black">Preview</span>
               <span className="text-lg">
                 {emojis.length > 0 ? emojis.join(' + ') : '❓'} ={' '}
-                <span className="font-black text-[#ffd43b]">
+                <span className="font-black text-[#ad7915]">
                   {answer || 'ANSWER'}
                 </span>
               </span>

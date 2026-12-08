@@ -3,20 +3,17 @@ import './index.css';
 import { context, requestExpandedMode } from '@devvit/web/client';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Play, Sparkles } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 export const Splash = () => {
   return (
     <div className="rg-bg flex flex-col justify-between items-center h-dvh w-screen p-4 text-white overflow-hidden">
-      <div className="flex items-center gap-2 bg-[#0b2520]/60 px-3 py-1 rounded-full border border-white/15 text-xs font-bold tracking-wide">
-        <Sparkles className="w-3.5 h-3.5 text-[#ffd43b]" />
-        <span>DAILY REBUS + WORD SEARCH</span>
-      </div>
+      <div aria-hidden="true" />
 
       <div className="flex flex-col items-center text-center gap-3 max-w-sm">
         <img src="/RebusGrid.svg" alt="Rebus Grid" className="rg-logo" />
         <p className="text-sm text-emerald-100/90 font-medium">
-          Hey <span className="text-[#ffd43b] font-bold">{context.username ?? 'Solver'}</span>! Decode the emoji clues and find every word in the grid.
+          Hey <span className="text-[#ffd43b] font-bold">{context.username ?? 'Solver'}</span>! Decode emoji clues and find every word in the grid.
         </p>
       </div>
 

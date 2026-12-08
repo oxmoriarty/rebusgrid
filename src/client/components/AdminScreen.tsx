@@ -273,7 +273,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
 
   if (!token) {
     return (
-      <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col p-4 text-white">
+      <div className="rg-bg rg-admin h-dvh w-screen overflow-hidden flex flex-col p-4 text-white">
         <header className="flex items-center justify-between max-w-md w-full mx-auto">
           <button
             onClick={onBack}
@@ -292,9 +292,9 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
         <div className="flex-1 flex items-center justify-center">
           <form
             onSubmit={handleLogin}
-            className="bg-[#0b2520]/80 rounded-3xl rg-card p-5 w-full max-w-sm flex flex-col gap-3"
+            className="rg-page-card rounded-3xl p-5 w-full max-w-sm flex flex-col gap-3 text-[#153e36]"
           >
-            <div className="flex items-center gap-2 text-[#ffd43b] font-black text-base">
+            <div className="flex items-center gap-2 text-[#a57516] font-black text-base">
               <Lock className="w-5 h-5" />
               <span>Admin Password</span>
             </div>
@@ -303,7 +303,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter shared moderator password"
-              className="w-full bg-[#12453b] border-2 border-[#0b2520] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ffd43b]"
+              className="rg-input w-full rounded-xl px-3 py-2 text-sm"
             />
             {loginError && (
               <div className="text-xs font-bold text-[#ff8787]">{loginError}</div>
@@ -321,8 +321,8 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
   }
 
   return (
-    <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col p-2 sm:p-4 text-white gap-2">
-      <header className="flex items-center justify-between max-w-4xl w-full mx-auto shrink-0">
+    <div className="rg-bg rg-admin h-dvh w-screen overflow-hidden flex flex-col p-2 sm:p-4 text-white gap-2">
+      <header className="rg-admin-header rounded-2xl px-2 py-1.5 flex items-center justify-between max-w-4xl w-full mx-auto shrink-0">
         <button
           onClick={onBack}
           className="rg-btn bg-[#1b5e50] px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer"
@@ -330,7 +330,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
           <ArrowLeft className="w-4 h-4" />
           Exit Admin
         </button>
-        <div className="grid grid-cols-5 gap-1 items-center">
+        <div className="rg-admin-nav grid grid-cols-5 gap-1 items-center">
           {(['overview', 'puzzles', 'submissions', 'settings'] as const).map(
             (t) => (
               <button
@@ -361,7 +361,7 @@ export const AdminScreen: React.FC<Props> = ({ onBack, onSettingsUpdated }) => {
         </div>
       )}
 
-      <div className="flex-1 min-h-0 max-w-4xl w-full mx-auto bg-[#0b2520]/65 rounded-3xl rg-card p-3 overflow-y-auto">
+      <div className="rg-admin-workspace flex-1 min-h-0 max-w-4xl w-full mx-auto rounded-3xl p-3 overflow-y-auto">
         {tab === 'overview' && overview && (
           <div className="flex flex-col gap-3">
             {overview.noScheduledWarning && (

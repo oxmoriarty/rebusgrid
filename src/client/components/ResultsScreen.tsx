@@ -8,6 +8,7 @@ import {
   Flame,
   Home,
   Lightbulb,
+  Medal,
   MessageSquarePlus,
   MessagesSquare,
   Trophy,
@@ -104,34 +105,34 @@ export const ResultsScreen: React.FC<Props> = ({
       </div>
 
       <div className="w-full max-w-md flex flex-col items-center text-center gap-3">
-        <div className="bg-[#51cf66] text-[#0b2520] px-4 py-1 rounded-full rg-card text-xs font-black tracking-wider uppercase">
+        <div className="rg-result-orbit text-[#164a3c] px-5 py-2 rounded-full border border-[#f9d755] text-xs font-black tracking-wider uppercase">
           Puzzle Completed!
         </div>
 
-        <div className="rg-surface rounded-[28px] rg-card p-4 sm:p-5 w-full flex flex-col gap-3">
+        <div className="bg-[#fffdf2] text-[#163f35] rounded-[28px] border border-[#d9ddc6] shadow-[0_8px_0_#d1d9ba] p-4 sm:p-5 w-full flex flex-col gap-3">
           <div className="flex flex-col items-center">
-            <span className="text-xs font-bold text-emerald-200 uppercase">
+            <span className="text-xs font-bold text-[#53786b] uppercase">
               Total XP Earned
             </span>
-            <span className="text-4xl sm:text-5xl font-black text-[#ffd43b] rg-title-shadow">
+            <span className="text-4xl sm:text-5xl font-black text-[#c78d18]">
               +{progress.xpEarned ?? 0} XP
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-[#12453b] rounded-2xl p-2 border border-white/10">
+            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
               <Clock className="w-4 h-4 mx-auto text-[#74c0fc] mb-0.5" />
               <div className="text-sm font-black">
                 {formatTime(progress.finalTimeMs ?? progress.activeTimeMs)}
               </div>
               <div className="text-[10px] text-emerald-200">Time</div>
             </div>
-            <div className="bg-[#12453b] rounded-2xl p-2 border border-white/10">
+            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
               <Lightbulb className="w-4 h-4 mx-auto text-[#ffd43b] mb-0.5" />
               <div className="text-sm font-black">{progress.hintsUsed}</div>
               <div className="text-[10px] text-emerald-200">Hints</div>
             </div>
-            <div className="bg-[#12453b] rounded-2xl p-2 border border-white/10">
+            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
               <Flame className="w-4 h-4 mx-auto text-[#ff8787] mb-0.5" />
               <div className="text-sm font-black">{profile.currentStreak}d</div>
               <div className="text-[10px] text-emerald-200">Streak</div>
@@ -150,8 +151,9 @@ export const ResultsScreen: React.FC<Props> = ({
                   return (
                     <span
                       key={id}
-                      className="bg-[#ffd43b] text-[#0b2520] text-xs font-black px-2 py-0.5 rounded-full"
+                      className="bg-[#ffd43b] text-[#0b2520] text-xs font-black px-2 py-1 rounded-full inline-flex items-center gap-1"
                     >
+                      <Medal className="w-3.5 h-3.5" />
                       {ach?.name ?? id}
                     </span>
                   );
@@ -160,7 +162,7 @@ export const ResultsScreen: React.FC<Props> = ({
             </div>
           )}
 
-          <p className="text-xs text-emerald-100/90">
+          <p className="text-xs text-[#527469]">
             {settings.completionMessage}
           </p>
         </div>
