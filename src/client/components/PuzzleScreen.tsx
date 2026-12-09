@@ -395,13 +395,13 @@ export const PuzzleScreen: React.FC<Props> = ({
                   key={clue.id}
                   className={`rg-clue-card flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 rounded-2xl border min-w-0 overflow-hidden ${
                     isFound
-                      ? 'bg-[#b6e0a8] border-[#64a85e] text-[#124437]'
-                      : 'bg-[#d8eccb] border-[#a9cca0] text-[#164437]'
+                      ? 'bg-[#4f925c] border-[#27633a] text-white'
+                      : 'bg-[#397648] border-[#205a34] text-white'
                   }`}
                 >
-                  <div className="flex items-center justify-center gap-0.5 text-sm sm:text-base leading-none shrink-0 max-w-full">
+                  <div className="rg-clue-emojis flex items-center justify-center gap-0.5 leading-none shrink-0 w-full overflow-hidden whitespace-nowrap">
                     {clue.emojis.map((em, i) => (
-                      <span key={i}>{em}</span>
+                      <span key={i} className="shrink-0">{em}</span>
                     ))}
                   </div>
                   <div

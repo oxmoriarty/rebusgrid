@@ -44,6 +44,7 @@
 .rg-game-clues { background:#a9d2a5; color:#153e36; border:1px solid #0a493d; box-shadow:0 5px 0 #042f29, 0 14px 24px rgba(0,0,0,.18); }
 .rg-game-grid > div { border:1px solid #ffe16a; box-shadow:0 5px 0 #042f29, 0 14px 24px rgba(0,0,0,.23); }
 .rg-clue-matrix { align-items:stretch; }
+.rg-clue-emojis { min-height:clamp(17px, 4.6vw, 23px); font-size:clamp(15px, 4.3vw, 21px); }
 .rg-answer-slots { display:grid; align-items:end; column-gap:1px; height:clamp(11px, 2.6vh, 20px); white-space:nowrap; }
 .rg-answer-slot { min-width:0; height:100%; font-size:clamp(6px, 2.2vw, 11px); line-height:1; }
 .rg-answer-separator { min-width:0; font-size:clamp(5px, 1.8vw, 9px); line-height:1; }
