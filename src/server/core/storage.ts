@@ -14,6 +14,7 @@ import type {
 import {
   buildClueSlots,
   calculatePuzzleXp,
+  getCellsForLine,
   getUtcDayKey,
   getUtcWeekKey,
   isConsecutiveUtcDay,
@@ -135,7 +136,10 @@ export async function getOrCreateAdminSessionSecret(): Promise<string> {
   return secret;
 }
 
-export function toPublicPuzzle(puzzle: Puzzle): PublicPuzzle {
+export function toPublicPuzzle(
+  puzzle: Puzzle,
+  foundClueIds: string[] = []
+): PublicPuzzle {
   const { placements: _placements, ...rest } = puzzle;
   return {
     ...rest,
@@ -144,6 +148,23 @@ export function toPublicPuzzle(puzzle: Puzzle): PublicPuzzle {
       emojis: c.emojis,
       slots: buildClueSlots(c.answer),
     })),
+    foundWordPaths: puzzle.placements.flatMap((placement) => {
+      if (!foundClueIds.includes(placement.clueId)) return [];
+      const steps = placement.answer.length - 1;
+      const endRow = placement.direction === 'H' ? placement.row : placement.row + steps;
+      const endCol = placement.direction === 'V'
+        ? placement.col
+        : placement.direction === 'D_TR_BL'
+          ? placement.col - steps
+          : placement.col + steps;
+      const cells = getCellsForLine(
+        placement.row,
+        placement.col,
+        endRow,
+        endCol
+      );
+      return cells ? [{ clueId: placement.clueId, cells }] : [];
+    }),
   };
 }
 

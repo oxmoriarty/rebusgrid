@@ -165,7 +165,9 @@ api.get('/init', async (c) => {
       profile,
       isModerator,
       settings,
-      puzzle: activePuzzle ? toPublicPuzzle(activePuzzle) : null,
+      puzzle: activePuzzle
+        ? toPublicPuzzle(activePuzzle, progress?.foundClueIds ?? [])
+        : null,
       progress,
     });
   } catch (err) {

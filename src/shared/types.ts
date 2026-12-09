@@ -45,6 +45,12 @@ export type PublicPuzzle = Omit<Puzzle, 'placements'> & {
     emojis: string[];
     slots: (string | null)[]; // null = letter slot, string = space/punctuation separator
   }[];
+  // Paths are included only for words this player has already found.
+  // They restore visual highlighting without exposing unsolved answers.
+  foundWordPaths?: {
+    clueId: string;
+    cells: { row: number; col: number }[];
+  }[];
 };
 
 export type PlayerProgress = {

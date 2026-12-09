@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   Lightbulb,
   Volume2,
   VolumeX,
@@ -67,6 +66,9 @@ export const PuzzleScreen: React.FC<Props> = ({
   const [foundCellColors, setFoundCellColors] = useState<Map<string, number>>(
     new Map()
   );
+  const [foundAnswerLetters, setFoundAnswerLetters] = useState<
+    Record<string, string[]>
+  >({});
 
   // Drag selection state
   const [dragStart, setDragStart] = useState<{ row: number; col: number } | null>(
@@ -78,6 +80,28 @@ export const PuzzleScreen: React.FC<Props> = ({
 
   const activeTimeRef = useRef(activeTimeMs);
   activeTimeRef.current = activeTimeMs;
+
+  // Restores the board state when a player returns to an unfinished puzzle.
+  // The server supplies paths only for clues already found by this player.
+  useEffect(() => {
+    const pathsByClueId = new Map(
+      (puzzle.foundWordPaths ?? []).map((path) => [path.clueId, path])
+    );
+    const restoredCells = new Map<string, number>();
+    const restoredLetters: Record<string, string[]> = {};
+    progress.foundClueIds.forEach((clueId, index) => {
+      const path = pathsByClueId.get(clueId);
+      if (!path) return;
+      for (const cell of path.cells) {
+        restoredCells.set(`${cell.row},${cell.col}`, index % FOUND_COLORS.length);
+      }
+      restoredLetters[clueId] = path.cells.map(
+        (cell) => puzzle.grid[cell.row]?.[cell.col] ?? ''
+      );
+    });
+    setFoundCellColors(restoredCells);
+    setFoundAnswerLetters(restoredLetters);
+  }, [puzzle.id]);
 
   // Active-only timer: pauses when document is hidden
   useEffect(() => {
@@ -221,6 +245,15 @@ export const PuzzleScreen: React.FC<Props> = ({
             }
             return next;
           });
+          const foundClueId = data.clueId;
+          if (foundClueId) {
+            setFoundAnswerLetters((prev) => ({
+              ...prev,
+              [foundClueId]: line.map(
+                (cell) => puzzle.grid[cell.row]?.[cell.col] ?? ''
+              ),
+            }));
+          }
         }
         setProgress(data.progress);
         onProgressUpdate(data.progress);
@@ -356,6 +389,7 @@ export const PuzzleScreen: React.FC<Props> = ({
             {puzzle.clueSlots.map((clue) => {
               const isFound = progress.foundClueIds.includes(clue.id);
               const revealed = new Set(progress.revealedHints[clue.id] ?? []);
+              let foundLetterIndex = 0;
               return (
                 <div
                   key={clue.id}
@@ -376,13 +410,7 @@ export const PuzzleScreen: React.FC<Props> = ({
                       gridTemplateColumns: `repeat(${clue.slots.length}, minmax(0, 1fr))`,
                     }}
                   >
-                    {isFound ? (
-                      <span className="col-span-full flex items-center justify-center gap-1 text-[10px] font-black text-[#206338]">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        FOUND
-                      </span>
-                    ) : (
-                      clue.slots.map((sep, idx) =>
+                    {clue.slots.map((sep, idx) =>
                         sep !== null ? (
                           <span key={idx} className="rg-answer-separator text-center">
                             {sep === ' ' ? '' : sep}
@@ -393,16 +421,19 @@ export const PuzzleScreen: React.FC<Props> = ({
                             className={`rg-answer-slot flex items-center justify-center rounded-sm font-black border-b ${
                               revealed.has(idx)
                                 ? 'bg-[#ffd43b] text-[#0b2520] border-[#0b2520]'
+                                : isFound
+                                  ? 'bg-[#91c98c] text-[#103c32] border-[#397345]'
                                 : 'bg-[#0b2520]/60 text-transparent border-emerald-300/60'
                             }`}
                           >
-                            {revealed.has(idx)
+                            {isFound
+                              ? (foundAnswerLetters[clue.id]?.[foundLetterIndex++] ?? '')
+                              : revealed.has(idx)
                               ? (progress.revealedHintLetters?.[clue.id]?.[idx] ?? '?')
                               : '_'}
                           </span>
                         )
-                      )
-                    )}
+                      )}
                   </div>
                 </div>
               );
