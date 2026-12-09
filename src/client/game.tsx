@@ -216,8 +216,8 @@ export const App = () => {
   return (
     <div className="rg-bg h-dvh w-screen overflow-hidden flex flex-col items-center justify-between p-3 sm:p-6 text-white">
       <div className="w-full max-w-3xl flex justify-end">
-        <div className="rg-surface rg-card rounded-2xl px-2.5 py-2 flex items-center gap-2.5 max-w-[72vw]">
-          {profile.snoovatarUrl ? <img src={profile.snoovatarUrl} alt="" className="rg-avatar w-8 h-8 rounded-xl object-cover" /> : <div className="rg-avatar w-8 h-8 rounded-xl grid place-items-center text-xs font-black text-[#083d33]">{profile.username[0]?.toUpperCase()}</div>}
+        <div className="rg-menu-profile rg-surface rg-card px-2.5 py-2 flex items-center gap-2.5 max-w-[72vw] cursor-default">
+          {profile.snoovatarUrl ? <img src={profile.snoovatarUrl} alt="" className="rg-avatar w-8 h-8 object-cover" /> : <div className="rg-avatar w-8 h-8 grid place-items-center text-xs font-black text-[#083d33]">{profile.username[0]?.toUpperCase()}</div>}
           <div className="min-w-0 leading-tight"><div className="text-xs font-black truncate">u/{profile.username}</div><div className="text-[10px] text-[#ffe16a] font-black">{profile.cumulativeXp} XP</div></div>
         </div>
       </div>

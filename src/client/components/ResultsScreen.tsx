@@ -109,7 +109,7 @@ export const ResultsScreen: React.FC<Props> = ({
           Puzzle Completed!
         </div>
 
-        <div className="bg-[#fffdf2] text-[#163f35] rounded-[28px] border border-[#d9ddc6] shadow-[0_8px_0_#d1d9ba] p-4 sm:p-5 w-full flex flex-col gap-3">
+        <div className="bg-[#b9dbb4] text-[#163f35] rounded-[28px] border border-[#75a671] shadow-[0_6px_0_#56895c] p-4 sm:p-5 w-full flex flex-col gap-3">
           <div className="flex flex-col items-center">
             <span className="text-xs font-bold text-[#53786b] uppercase">
               Total XP Earned
@@ -120,19 +120,19 @@ export const ResultsScreen: React.FC<Props> = ({
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
+            <div className="bg-[#d3ebc8] rounded-2xl p-2 border border-[#76a875]">
               <Clock className="w-4 h-4 mx-auto text-[#74c0fc] mb-0.5" />
               <div className="text-sm font-black">
                 {formatTime(progress.finalTimeMs ?? progress.activeTimeMs)}
               </div>
               <div className="text-[10px] text-emerald-200">Time</div>
             </div>
-            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
+            <div className="bg-[#d3ebc8] rounded-2xl p-2 border border-[#76a875]">
               <Lightbulb className="w-4 h-4 mx-auto text-[#ffd43b] mb-0.5" />
               <div className="text-sm font-black">{progress.hintsUsed}</div>
               <div className="text-[10px] text-emerald-200">Hints</div>
             </div>
-            <div className="bg-[#eaf2df] rounded-2xl p-2 border border-[#cbdcbf]">
+            <div className="bg-[#d3ebc8] rounded-2xl p-2 border border-[#76a875]">
               <Flame className="w-4 h-4 mx-auto text-[#ff8787] mb-0.5" />
               <div className="text-sm font-black">{profile.currentStreak}d</div>
               <div className="text-[10px] text-emerald-200">Streak</div>

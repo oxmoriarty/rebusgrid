@@ -186,8 +186,8 @@ export const ProfileScreen: React.FC<Props> = ({
                     key={ach.id}
                     className={`px-2.5 py-2 rounded-xl border text-xs flex items-center gap-2 ${
                       unlocked
-                        ? 'bg-[#dff1d8] border-[#94c98c] text-[#174437]'
-                        : 'bg-[#f3f0e1] border-[#e0ddca] text-[#749081]'
+                        ? 'bg-[#9dce98] border-[#5f9d62] text-[#174437]'
+                        : 'bg-[#86ad85] border-[#668666] text-[#315540]'
                     }`}
                   >
                     <AchievementMark id={ach.id} className="w-5 h-5 shrink-0 text-[#c18a17]" />

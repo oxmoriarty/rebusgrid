@@ -122,7 +122,7 @@ export const SubmitClueScreen: React.FC<Props> = ({ onBack }) => {
             </div>
 
             {/* Live Preview */}
-            <div className="bg-[#e7f2df] rounded-xl p-2.5 border border-[#bdd8b2] flex items-center justify-between">
+            <div className="bg-[#a9d4a4] rounded-2xl p-2.5 border border-[#659c65] flex items-center justify-between">
               <span className="text-xs text-[#396c58] font-black">Preview</span>
               <span className="text-lg">
                 {emojis.length > 0 ? emojis.join(' + ') : '❓'} ={' '}

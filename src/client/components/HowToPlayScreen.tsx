@@ -20,7 +20,7 @@ export const HowToPlayScreen: React.FC<Props> = ({ onBack }) => {
     {
       icon: '➡️ ⬇️ ↘️ ↙️',
       title: '3. Forward Directions Only',
-      desc: 'Words run left-to-right, top-to-bottom, or diagonally downward. Never backwards!',
+      desc: 'Words run left-to-right, top-to-bottom, or diagonally.',
     },
     {
       icon: '💡',

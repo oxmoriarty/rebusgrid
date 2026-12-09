@@ -330,8 +330,8 @@ export const PuzzleScreen: React.FC<Props> = ({
       {/* Main Responsive Content: Clues + Grid */}
       <div className="rg-game-workspace flex-1 min-h-0 flex flex-col lg:flex-row gap-2 sm:gap-3 items-center justify-center">
         {/* Clues Panel */}
-        <div className="rg-game-clues w-full lg:w-80 xl:w-96 shrink-0 rg-surface rounded-2xl rg-card p-2 sm:p-3 flex flex-col gap-1.5 max-h-[34dvh] lg:max-h-full overflow-hidden">
-          <div className="flex items-center justify-between text-xs font-bold text-emerald-200 px-1">
+        <div className="rg-game-clues w-full lg:w-80 xl:w-96 shrink-0 rounded-3xl p-2 sm:p-3 flex flex-col gap-1.5 overflow-hidden">
+          <div className="flex items-center justify-between text-xs font-bold text-[#1c584a] px-1 shrink-0">
             <span>
               CLUES ({progress.foundClueIds.length}/{puzzle.clueSlots.length})
             </span>
@@ -347,40 +347,50 @@ export const PuzzleScreen: React.FC<Props> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-1 gap-1.5 flex-1 min-h-0">
+          <div
+            className="rg-clue-matrix grid grid-cols-2 gap-1.5 flex-1 min-h-0"
+            style={{
+              gridTemplateRows: `repeat(${Math.ceil(puzzle.clueSlots.length / 2)}, minmax(0, 1fr))`,
+            }}
+          >
             {puzzle.clueSlots.map((clue) => {
               const isFound = progress.foundClueIds.includes(clue.id);
               const revealed = new Set(progress.revealedHints[clue.id] ?? []);
               return (
                 <div
                   key={clue.id}
-                  className={`flex items-center justify-between gap-2 px-2 py-1 rounded-xl border ${
+                  className={`rg-clue-card flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 rounded-2xl border min-w-0 overflow-hidden ${
                     isFound
-                      ? 'bg-[#51cf66]/25 border-[#51cf66] text-emerald-100'
-                      : 'bg-[#12453b]/80 border-white/15'
+                      ? 'bg-[#b6e0a8] border-[#64a85e] text-[#124437]'
+                      : 'bg-[#d8eccb] border-[#a9cca0] text-[#164437]'
                   }`}
                 >
-                  <div className="flex items-center gap-1 text-base sm:text-lg shrink-0">
+                  <div className="flex items-center justify-center gap-0.5 text-sm sm:text-base leading-none shrink-0 max-w-full">
                     {clue.emojis.map((em, i) => (
                       <span key={i}>{em}</span>
                     ))}
                   </div>
-                  <div className="flex items-center gap-0.5 flex-wrap justify-end">
+                  <div
+                    className="rg-answer-slots w-full min-w-0"
+                    style={{
+                      gridTemplateColumns: `repeat(${clue.slots.length}, minmax(0, 1fr))`,
+                    }}
+                  >
                     {isFound ? (
-                      <span className="flex items-center gap-1 text-xs font-black text-[#51cf66]">
+                      <span className="col-span-full flex items-center justify-center gap-1 text-[10px] font-black text-[#206338]">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         FOUND
                       </span>
                     ) : (
                       clue.slots.map((sep, idx) =>
                         sep !== null ? (
-                          <span key={idx} className="w-1.5 text-center text-xs">
+                          <span key={idx} className="rg-answer-separator text-center">
                             {sep === ' ' ? '' : sep}
                           </span>
                         ) : (
                           <span
                             key={idx}
-                            className={`w-3.5 h-4 sm:w-4 sm:h-5 flex items-center justify-center rounded text-[10px] sm:text-xs font-black border-b-2 ${
+                            className={`rg-answer-slot flex items-center justify-center rounded-sm font-black border-b ${
                               revealed.has(idx)
                                 ? 'bg-[#ffd43b] text-[#0b2520] border-[#0b2520]'
                                 : 'bg-[#0b2520]/60 text-transparent border-emerald-300/60'
